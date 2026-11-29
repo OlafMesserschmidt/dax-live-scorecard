@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DAX Live Scorecard Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
@@ -30,8 +33,12 @@
 
         <article id="decisionPanel" class="panel decision-panel neutral-panel">
           <p class="section-label">Tagesentscheidung</p>
+          <div id="decisionGauge" class="gauge">
+            <div class="gauge-inner">
+              <p id="scoreValue" class="score-value">0</p>
+            </div>
+          </div>
           <h2 id="decisionText">lädt</h2>
-          <p id="scoreValue" class="score-value">0</p>
           <p id="tradingDayStatus" class="status-line">-</p>
           <p id="decisionDate" class="muted">-</p>
         </article>
@@ -39,10 +46,22 @@
         <article class="panel">
           <p class="section-label">Score-Verteilung</p>
           <dl class="score-list">
-            <div><dt>Investment</dt><dd id="investmentScore" class="score-neu">0</dd></div>
-            <div><dt>Marktausblick</dt><dd id="marketOutlookScore" class="score-neu">0</dd></div>
-            <div><dt>Trading (×2)</dt><dd id="tradingScore" class="score-neu">0</dd></div>
-            <div><dt>Timing (×2)</dt><dd id="timingScore" class="score-neu">0</dd></div>
+            <div class="score-row">
+              <div id="investmentRing" class="mini-ring"><dd id="investmentScore" class="score-neu">0</dd></div>
+              <dt>Investment</dt>
+            </div>
+            <div class="score-row">
+              <div id="marketOutlookRing" class="mini-ring"><dd id="marketOutlookScore" class="score-neu">0</dd></div>
+              <dt>Marktausblick</dt>
+            </div>
+            <div class="score-row">
+              <div id="tradingRing" class="mini-ring"><dd id="tradingScore" class="score-neu">0</dd></div>
+              <dt>Trading (×2)</dt>
+            </div>
+            <div class="score-row">
+              <div id="timingRing" class="mini-ring"><dd id="timingScore" class="score-neu">0</dd></div>
+              <dt>Timing (×2)</dt>
+            </div>
           </dl>
           <div class="signal-counts">
             <span class="positive">Positiv <b id="positiveCount">0</b></span>

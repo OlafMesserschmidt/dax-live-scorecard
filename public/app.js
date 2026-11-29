@@ -4,14 +4,19 @@ const ids = {
   closeValue: document.querySelector('#closeValue'),
   dataStatus: document.querySelector('#dataStatus'),
   decisionPanel: document.querySelector('#decisionPanel'),
+  decisionGauge: document.querySelector('#decisionGauge'),
   decisionText: document.querySelector('#decisionText'),
   scoreValue: document.querySelector('#scoreValue'),
   tradingDayStatus: document.querySelector('#tradingDayStatus'),
   decisionDate: document.querySelector('#decisionDate'),
   investmentScore: document.querySelector('#investmentScore'),
+  investmentRing: document.querySelector('#investmentRing'),
   marketOutlookScore: document.querySelector('#marketOutlookScore'),
+  marketOutlookRing: document.querySelector('#marketOutlookRing'),
   tradingScore: document.querySelector('#tradingScore'),
+  tradingRing: document.querySelector('#tradingRing'),
   timingScore: document.querySelector('#timingScore'),
+  timingRing: document.querySelector('#timingRing'),
   positiveCount: document.querySelector('#positiveCount'),
   negativeCount: document.querySelector('#negativeCount'),
   neutralCount: document.querySelector('#neutralCount'),
@@ -21,6 +26,21 @@ const ids = {
   timingGrid: document.querySelector('#timingGrid'),
   driversBody: document.querySelector('#driversBody')
 };
+
+// Maximal erreichbare Punktzahl je Gruppe (Anzahl Strategien × Gewicht).
+// Dient als Normalisierungsbasis für die Ring-Gauges der Score-Verteilung.
+const GROUP_MAX = {
+  investment: 6,     // 6 Strategien × Gewicht 1
+  marketOutlook: 5,  // 5 Strategien × Gewicht 1
+  trading: 14,       // 7 Strategien × Gewicht 2
+  timing: 4          // 2 Strategien × Gewicht 2
+};
+
+// > Annahme: Für die zentrale Tagesentscheidung-Gauge wird der Gesamtscore
+// auf ±8 normiert (statt des theoretischen Maximums ±29) — das hält die
+// Ring-Füllung bei den in der Praxis üblichen Tageswerten (-5…+5) informativ,
+// ohne dass der Ring bei Normalwerten fast leer wirkt.
+const DECISION_GAUGE_MAX = 8;
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
@@ -40,6 +60,18 @@ function scoreColorClass(value) {
   if (value > 0) return 'score-pos';
   if (value < 0) return 'score-neg';
   return 'score-neu';
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function applyRing(ringEl, value, maxAbs) {
+  if (!ringEl) return;
+  const pct = Math.round(((clamp(value, -maxAbs, maxAbs) + maxAbs) / (2 * maxAbs)) * 100);
+  const colorVar = value > 0 ? '--green' : value < 0 ? '--red' : '--gray';
+  ringEl.style.setProperty('--pct', String(pct));
+  ringEl.style.setProperty('--ring-color', `var(${colorVar})`);
 }
 
 function renderStrategies(container, strategies) {
@@ -95,16 +127,18 @@ function renderDashboard(data) {
   ids.tradingDayStatus.textContent = data.date.tradingDayStatus;
   ids.decisionDate.textContent = `Entscheidungsdatum: ${data.date.decisionDate}`;
   ids.decisionPanel.className = `panel decision-panel ${data.summary.totalScore >= 1 ? 'positive-panel' : data.summary.totalScore <= -1 ? 'negative-panel' : 'neutral-panel'}`;
+  applyRing(ids.decisionGauge, data.summary.totalScore, DECISION_GAUGE_MAX);
 
-  const setScore = (el, value) => {
+  const setScore = (el, ringEl, value, maxAbs) => {
     el.textContent = signed(value);
     el.className = scoreColorClass(value);
+    applyRing(ringEl, value, maxAbs);
   };
 
-  setScore(ids.investmentScore, data.summary.investmentScore);
-  setScore(ids.marketOutlookScore, data.summary.marketOutlookScore);
-  setScore(ids.tradingScore, data.summary.tradingScore);
-  setScore(ids.timingScore, data.summary.timingScore);
+  setScore(ids.investmentScore, ids.investmentRing, data.summary.investmentScore, GROUP_MAX.investment);
+  setScore(ids.marketOutlookScore, ids.marketOutlookRing, data.summary.marketOutlookScore, GROUP_MAX.marketOutlook);
+  setScore(ids.tradingScore, ids.tradingRing, data.summary.tradingScore, GROUP_MAX.trading);
+  setScore(ids.timingScore, ids.timingRing, data.summary.timingScore, GROUP_MAX.timing);
 
   ids.positiveCount.textContent = data.summary.positiveCount;
   ids.negativeCount.textContent = data.summary.negativeCount;
