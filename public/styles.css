@@ -47,15 +47,18 @@ body {
 
 /* ── Topbar ── */
 .topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 24px;
   padding: 16px 20px;
   background: linear-gradient(135deg, rgba(168,85,247,.14), rgba(236,72,153,.07));
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+
+.topbar-price { line-height: 1.3; }
+.topbar-price .close-value { font-size: 22px; margin: 2px 0; }
 
 h1 {
   margin: 0;
@@ -128,22 +131,10 @@ input {
 /* ── Hero Grid ── */
 .hero-grid {
   display: grid;
-  grid-template-columns: 0.8fr 2fr;
+  grid-template-columns: 1fr;
   gap: var(--gap);
   margin-top: var(--gap);
 }
-
-/* ── Market Panel ── */
-.market-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  min-height: 160px;
-}
-
-.market-panel h2 { font-size: 18px; font-weight: 800; color: var(--muted); }
-.market-panel .close-value { margin-top: 8px; }
 
 /* ── Decision Panel (Gauge) ── */
 .decision-panel {
@@ -349,8 +340,6 @@ dt { font-weight: 600; font-size: 13px; color: var(--ink); flex: 1; }
   margin: 0;
 }
 
-dt { font-weight: 600; font-size: 13px; color: var(--ink); flex: 1; }
-
 .signal-counts {
   display: flex;
   gap: 6px;
@@ -549,7 +538,7 @@ tbody tr:hover { background: var(--card-soft); }
 
 @media (max-width: 680px) {
   .shell { width: calc(100% - 8px); }
-  .topbar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .topbar { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
   .actions { flex-direction: column; }
   .strategy-grid.six, .strategy-grid.seven, .strategy-grid.five, .strategy-grid.two {
     grid-template-columns: 1fr;

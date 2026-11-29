@@ -12,9 +12,14 @@
   <body>
     <main class="shell">
       <header class="topbar">
-        <div>
+        <div class="topbar-title">
           <p class="eyebrow">DAX Index · XETR</p>
           <h1>DAX Live Scorecard</h1>
+        </div>
+        <div class="topbar-price">
+          <p class="metric-label">Letzter Schlusskurs</p>
+          <p id="closeValue" class="close-value">lädt</p>
+          <p id="dataStatus" class="status-line">Daten werden geladen</p>
         </div>
         <div class="actions">
           <input id="dateInput" type="date" aria-label="Entscheidungsdatum">
@@ -23,14 +28,6 @@
       </header>
 
       <section class="hero-grid">
-        <article class="panel market-panel">
-          <p class="section-label">Marktdaten</p>
-          <h2>DAX</h2>
-          <p class="metric-label">Letzter Schlusskurs</p>
-          <p id="closeValue" class="close-value">lädt</p>
-          <p id="dataStatus" class="status-line">Daten werden geladen</p>
-        </article>
-
         <article id="decisionPanel" class="panel decision-panel neutral-panel">
           <p class="section-label">Tagesentscheidung &amp; Score-Verteilung</p>
 
